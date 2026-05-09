@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NOIRE — Parfum de luxe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --beige: #F5F0EB;
+    --beige-deep: #EDE5DC;
+    --ink: #1A1614;
+    --ink-soft: #4A423C;
+    --gold: #B8956A;
+    --gold-deep: #9A7A55;
+    --line: rgba(26, 22, 20, 0.12);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--beige);
+    color: var(--ink);
+    font-family: 'Inter', sans-serif;
+    font-weight: 300;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  .serif {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    letter-spacing: 0.01em;
+  }
+
+  /* ---- Navigation ---- */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    padding: 28px 60px;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    background: rgba(245, 240, 235, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  nav .nav-left, nav .nav-right {
+    display: flex;
+    gap: 36px;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    font-weight: 400;
+  }
+
+  nav .nav-right { justify-content: flex-end; }
+
+  nav a {
+    color: var(--ink);
+    text-decoration: none;
+    transition: color 0.3s ease;
+  }
+
+  nav a:hover { color: var(--gold-deep); }
+
+  .logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    font-weight: 400;
+    letter-spacing: 0.5em;
+    text-align: center;
+    padding-left: 0.5em;
+  }
+
+  /* ---- Hero ---- */
+  .hero {
+    min-height: 100vh;
+    padding: 140px 60px 80px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    position: relative;
+  }
+
+  .hero-text { padding-left: 40px; }
+
+  .eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold-deep);
+    margin-bottom: 32px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .eyebrow::before {
+    content: '';
+    width: 32px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .hero h1 {
+    font-size: clamp(64px, 8vw, 124px);
+    line-height: 0.95;
+    font-weight: 300;
+    letter-spacing: -0.01em;
+    margin-bottom: 28px;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold-deep);
+  }
+
+  .hero p.lead {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    line-height: 1.5;
+    color: var(--ink-soft);
+    max-width: 460px;
+    margin-bottom: 48px;
+    font-style: italic;
+  }
+
+  .hero-meta {
+    display: flex;
+    gap: 40px;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  .hero-meta div span {
+    display: block;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 18px;
+    color: var(--ink);
+    text-transform: none;
+    letter-spacing: 0;
+    margin-top: 6px;
+  }
+
+  /* ---- Hero Bottle ---- */
+  .hero-bottle {
+    position: relative;
+    height: 720px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .bottle-frame {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 45%, rgba(184, 149, 106, 0.10), transparent 65%);
+  }
+
+  .bottle-number {
+    position: absolute;
+    top: 0;
+    left: 0;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 320px;
+    line-height: 0.8;
+    color: var(--ink);
+    opacity: 0.05;
+    font-weight: 300;
+    pointer-events: none;
+  }
+
+  .bottle {
+    position: relative;
+    width: 240px;
+    height: 480px;
+    z-index: 2;
+  }
+
+  .bottle-cap {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90px;
+    height: 80px;
+    background: linear-gradient(180deg, #2a2420 0%, #14100E 50%, #2a2420 100%);
+    border-radius: 4px 4px 2px 2px;
+    box-shadow:
+      inset 0 4px 8px rgba(255,255,255,0.08),
+      inset 0 -4px 8px rgba(0,0,0,0.4),
+      0 6px 20px rgba(0,0,0,0.15);
+  }
+
+  .bottle-neck {
+    position: absolute;
+    top: 78px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 24px;
+    background: linear-gradient(180deg, #1A1614 0%, #0F0B09 100%);
+    box-shadow: inset 0 -2px 4px rgba(255,255,255,0.05);
+  }
+
+  .bottle-body {
+    position: absolute;
+    top: 100px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 220px;
+    height: 360px;
+    background:
+      linear-gradient(135deg,
+        #2a2420 0%,
+        #1A1614 25%,
+        #0a0807 50%,
+        #1A1614 75%,
+        #2a2420 100%);
+    border-radius: 8px 8px 14px 14px;
+    box-shadow:
+      inset 0 0 60px rgba(255,255,255,0.03),
+      inset 30px 0 60px rgba(0,0,0,0.4),
+      inset -30px 0 60px rgba(0,0,0,0.4),
+      0 30px 80px rgba(26, 22, 20, 0.35),
+      0 12px 30px rgba(26, 22, 20, 0.2);
+    overflow: hidden;
+  }
+
+  .bottle-body::before {
+    content: '';
+    position: absolute;
+    top: 30px;
+    left: 28px;
+    width: 14px;
+    height: 220px;
+    background: linear-gradient(180deg, transparent, rgba(255,255,255,0.18) 30%, rgba(255,255,255,0.10) 50%, transparent 90%);
+    filter: blur(2px);
+    border-radius: 50%;
+  }
+
+  .bottle-body::after {
+    content: '';
+    position: absolute;
+    top: 60px;
+    right: 24px;
+    width: 6px;
+    height: 140px;
+    background: linear-gradient(180deg, transparent, rgba(255,255,255,0.10), transparent);
+    filter: blur(1px);
+  }
+
+  .bottle-label {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    color: var(--gold);
+    font-family: 'Cormorant Garamond', serif;
+    z-index: 3;
+  }
+
+  .bottle-label .brand {
+    font-size: 16px;
+    letter-spacing: 0.6em;
+    padding-left: 0.6em;
+    margin-bottom: 8px;
+    font-weight: 400;
+  }
+
+  .bottle-label .line {
+    width: 32px;
+    height: 1px;
+    background: var(--gold);
+    margin: 0 auto 8px;
+    opacity: 0.6;
+  }
+
+  .bottle-label .sub {
+    font-size: 9px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    opacity: 0.7;
+    padding-left: 0.4em;
+  }
+
+  .bottle-shadow {
+    position: absolute;
+    bottom: -60px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 280px;
+    height: 40px;
+    background: radial-gradient(ellipse, rgba(26,22,20,0.25), transparent 70%);
+    filter: blur(8px);
+    z-index: 1;
+  }
+
+  /* ---- Notes Section ---- */
+  .notes {
+    padding: 160px 60px;
+    background: var(--beige);
+    position: relative;
+    border-top: 1px solid var(--line);
+  }
+
+  .section-header {
+    text-align: center;
+    max-width: 720px;
+    margin: 0 auto 100px;
+  }
+
+  .section-header .eyebrow {
+    justify-content: center;
+    margin-bottom: 24px;
+  }
+
+  .section-header .eyebrow::after {
+    content: '';
+    width: 32px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .section-header h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(40px, 5vw, 64px);
+    line-height: 1.05;
+    font-weight: 300;
+    margin-bottom: 24px;
+  }
+
+  .section-header h2 em { font-style: italic; }
+
+  .section-header p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    line-height: 1.6;
+    color: var(--ink-soft);
+    font-style: italic;
+  }
+
+  .notes-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--line);
+    max-width: 1200px;
+    margin: 0 auto;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .note {
+    background: var(--beige);
+    padding: 64px 48px;
+    text-align: center;
+    transition: background 0.4s ease;
+  }
+
+  .note:hover { background: var(--beige-deep); }
+
+  .note-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px;
+    letter-spacing: 0.3em;
+    color: var(--gold-deep);
+    margin-bottom: 32px;
+    font-style: italic;
+  }
+
+  .note-icon {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    color: var(--gold-deep);
+  }
+
+  .note h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    font-weight: 300;
+    margin-bottom: 8px;
+    letter-spacing: 0.02em;
+  }
+
+  .note .latin {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px;
+    font-style: italic;
+    color: var(--gold-deep);
+    margin-bottom: 24px;
+    letter-spacing: 0.05em;
+  }
+
+  .note p {
+    font-size: 14px;
+    line-height: 1.75;
+    color: var(--ink-soft);
+    max-width: 280px;
+    margin: 0 auto;
+  }
+
+  /* ---- Lifestyle Section ---- */
+  .lifestyle {
+    height: 90vh;
+    min-height: 600px;
+    position: relative;
+    overflow: hidden;
+    background: #1A1614;
+  }
+
+  .lifestyle-image {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 30% 40%, rgba(184, 149, 106, 0.18), transparent 50%),
+      radial-gradient(ellipse at 70% 60%, rgba(184, 149, 106, 0.12), transparent 60%),
+      linear-gradient(135deg, #2a2420 0%, #1A1614 40%, #0a0807 100%);
+  }
+
+  .lifestyle-image::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 25% 30%, rgba(184, 149, 106, 0.15) 0%, transparent 12%),
+      radial-gradient(circle at 75% 70%, rgba(245, 240, 235, 0.04) 0%, transparent 25%),
+      radial-gradient(circle at 50% 50%, rgba(184, 149, 106, 0.06) 0%, transparent 40%);
+  }
+
+  .lifestyle-image::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.3) 100%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='0.85' /%3E%3CfeColorMatrix values='0 0 0 0 0.72  0 0 0 0 0.58  0 0 0 0 0.42  0 0 0 0.08 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .lifestyle-content {
+    position: relative;
+    z-index: 2;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    padding: 0 80px;
+  }
+
+  .lifestyle-text {
+    max-width: 560px;
+    color: var(--beige);
+  }
+
+  .lifestyle-text .eyebrow {
+    color: var(--gold);
+  }
+
+  .lifestyle-text .eyebrow::before { background: var(--gold); }
+
+  .lifestyle-text h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(44px, 5.5vw, 76px);
+    line-height: 1.05;
+    font-weight: 300;
+    margin-bottom: 28px;
+  }
+
+  .lifestyle-text h2 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .lifestyle-text p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    line-height: 1.6;
+    color: rgba(245, 240, 235, 0.75);
+    font-style: italic;
+    max-width: 480px;
+  }
+
+  .lifestyle-tag {
+    position: absolute;
+    bottom: 40px;
+    right: 60px;
+    z-index: 2;
+    color: rgba(245, 240, 235, 0.4);
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+  }
+
+  /* ---- Purchase Section ---- */
+  .purchase {
+    padding: 160px 60px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 100px;
+    max-width: 1400px;
+    margin: 0 auto;
+    align-items: center;
+  }
+
+  .purchase-visual {
+    position: relative;
+    height: 600px;
+    background: var(--beige-deep);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .purchase-visual::before {
+    content: '';
+    position: absolute;
+    inset: 30px;
+    border: 1px solid var(--gold);
+    opacity: 0.3;
+  }
+
+  .purchase-visual .bottle {
+    width: 180px;
+    height: 360px;
+    transform: scale(0.85);
+  }
+
+  .purchase-visual .bottle-cap { width: 70px; height: 60px; }
+  .purchase-visual .bottle-neck { top: 58px; width: 46px; height: 18px; }
+  .purchase-visual .bottle-body {
+    top: 76px;
+    width: 170px;
+    height: 280px;
+  }
+  .purchase-visual .bottle-body::before {
+    top: 24px;
+    left: 22px;
+    height: 170px;
+  }
+
+  .purchase-visual .bottle-label .brand { font-size: 12px; }
+  .purchase-visual .bottle-label .sub { font-size: 7px; }
+
+  .purchase-info .eyebrow {
+    margin-bottom: 24px;
+  }
+
+  .purchase-info h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(48px, 5.5vw, 72px);
+    line-height: 1;
+    font-weight: 300;
+    margin-bottom: 16px;
+  }
+
+  .purchase-info h2 em { font-style: italic; }
+
+  .purchase-info .ref {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    color: var(--ink-soft);
+    font-style: italic;
+    margin-bottom: 32px;
+  }
+
+  .price-row {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 40px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 48px;
+    font-weight: 300;
+    letter-spacing: -0.01em;
+  }
+
+  .price-meta {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--ink-soft);
+  }
+
+  .description {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    line-height: 1.7;
+    color: var(--ink-soft);
+    margin-bottom: 40px;
+    font-style: italic;
+    max-width: 480px;
+  }
+
+  .options {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 40px;
+  }
+
+  .option {
+    padding: 16px 24px;
+    border: 1px solid var(--line);
+    background: transparent;
+    cursor: pointer;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 15px;
+    transition: all 0.3s ease;
+    color: var(--ink);
+  }
+
+  .option:hover { border-color: var(--ink); }
+
+  .option.active {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--beige);
+  }
+
+  .option .ml {
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    display: block;
+    margin-top: 2px;
+    opacity: 0.7;
+  }
+
+  .add-to-bag {
+    width: 100%;
+    padding: 22px 40px;
+    background: var(--ink);
+    color: var(--beige);
+    border: none;
+    cursor: pointer;
+    font-size: 12px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    font-weight: 400;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+  }
+
+  .add-to-bag::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--gold);
+    transform: translateY(101%);
+    transition: transform 0.4s cubic-bezier(0.65, 0, 0.35, 1);
+  }
+
+  .add-to-bag span {
+    position: relative;
+    z-index: 1;
+    transition: color 0.4s ease;
+  }
+
+  .add-to-bag:hover::before { transform: translateY(0); }
+  .add-to-bag:hover span { color: var(--ink); }
+
+  .add-to-bag .arrow {
+    position: relative;
+    z-index: 1;
+    transition: transform 0.4s ease, color 0.4s ease;
+  }
+
+  .add-to-bag:hover .arrow { transform: translateX(6px); color: var(--ink); }
+
+  .perks {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 40px;
+    padding-top: 40px;
+    border-top: 1px solid var(--line);
+  }
+
+  .perk {
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    text-align: center;
+  }
+
+  .perk-icon {
+    color: var(--gold-deep);
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: center;
+  }
+
+  /* ---- Footer ---- */
+  footer {
+    background: var(--ink);
+    color: var(--beige);
+    padding: 80px 60px 40px;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 60px;
+    max-width: 1400px;
+    margin: 0 auto 60px;
+    padding-bottom: 60px;
+    border-bottom: 1px solid rgba(245, 240, 235, 0.1);
+  }
+
+  footer .logo {
+    color: var(--beige);
+    text-align: left;
+    padding: 0;
+    margin-bottom: 24px;
+    font-size: 32px;
+  }
+
+  footer p.tag {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 18px;
+    color: rgba(245, 240, 235, 0.6);
+    max-width: 320px;
+    line-height: 1.5;
+  }
+
+  .footer-col h4 {
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+    font-weight: 400;
+  }
+
+  .footer-col a {
+    display: block;
+    color: rgba(245, 240, 235, 0.7);
+    text-decoration: none;
+    font-size: 13px;
+    margin-bottom: 12px;
+    transition: color 0.3s ease;
+  }
+
+  .footer-col a:hover { color: var(--gold); }
+
+  .footer-bottom {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(245, 240, 235, 0.4);
+  }
+
+  /* ---- Responsive ---- */
+  @media (max-width: 968px) {
+    nav { padding: 20px 24px; grid-template-columns: 1fr 1fr; }
+    nav .nav-left { display: none; }
+    .logo { text-align: left; padding: 0; font-size: 22px; }
+    .hero {
+      grid-template-columns: 1fr;
+      padding: 120px 24px 60px;
+      gap: 40px;
+    }
+    .hero-text { padding: 0; }
+    .hero-bottle { height: 540px; }
+    .bottle-number { font-size: 200px; }
+    .notes, .purchase, .lifestyle-content { padding-left: 24px; padding-right: 24px; }
+    .notes-grid { grid-template-columns: 1fr; }
+    .purchase { grid-template-columns: 1fr; gap: 60px; }
+    .lifestyle-content { padding: 0 24px; }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+    .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-left">
+    <a href="#">Maison</a>
+    <a href="#notes">Parfum</a>
+    <a href="#purchase">Boutique</a>
+    <a href="#">Journal</a>
+  </div>
+  <div class="logo">NOIRE</div>
+  <div class="nav-right">
+    <a href="#">Compte</a>
+    <a href="#">Recherche</a>
+    <a href="#">Sac (0)</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <div class="eyebrow">Édition n°01 — Maison NOIRE</div>
+    <h1 class="serif">Une nuit<br/><em>en flacon.</em></h1>
+    <p class="lead">Un parfum sculpté dans l'ombre. Cuir patiné, ambre fumé et iris — pour celles et ceux qui préfèrent le silence à l'évidence.</p>
+    <div class="hero-meta">
+      <div>Composition<span>Eau de Parfum</span></div>
+      <div>Volume<span>100 ml</span></div>
+      <div>Origine<span>Grasse, France</span></div>
+    </div>
+  </div>
+
+  <div class="hero-bottle">
+    <div class="bottle-number serif">01</div>
+    <div class="bottle-frame"></div>
+    <div class="bottle">
+      <div class="bottle-cap"></div>
+      <div class="bottle-neck"></div>
+      <div class="bottle-body"></div>
+      <div class="bottle-label">
+        <div class="brand">NOIRE</div>
+        <div class="line"></div>
+        <div class="sub">N° 01 — Parfum</div>
+      </div>
+      <div class="bottle-shadow"></div>
+    </div>
+  </div>
+</section>
+
+<!-- NOTES -->
+<section class="notes" id="notes">
+  <div class="section-header">
+    <div class="eyebrow">Pyramide olfactive</div>
+    <h2 class="serif">Trois actes,<br/><em>une signature.</em></h2>
+    <p>Composé à la main par Léonore Vasseur, NOIRE n°01 se déploie en trois mouvements — chacun pensé comme une heure différente de la nuit.</p>
+  </div>
+
+  <div class="notes-grid">
+    <div class="note">
+      <div class="note-number">— Tête —</div>
+      <div class="note-icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round">
+          <path d="M12 2 L14 9 L21 10 L15.5 15 L17 22 L12 18.5 L7 22 L8.5 15 L3 10 L10 9 Z"/>
+        </svg>
+      </div>
+      <h3 class="serif">Bergamote noire</h3>
+      <div class="latin">Citrus bergamia</div>
+      <p>Une ouverture sèche et lumineuse. L'agrume y est dépouillé de son sucre, frotté à la pierre, traversé d'un éclat de poivre rose.</p>
+    </div>
+
+    <div class="note">
+      <div class="note-number">— Cœur —</div>
+      <div class="note-icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round">
+          <path d="M12 4 C8 4 6 7 6 10 C6 14 12 20 12 20 C12 20 18 14 18 10 C18 7 16 4 12 4 Z"/>
+          <circle cx="12" cy="10" r="2"/>
+        </svg>
+      </div>
+      <h3 class="serif">Iris poudré</h3>
+      <div class="latin">Iris pallida</div>
+      <p>Cinq années de macération pour une racine au velouté minéral. Le cœur du parfum s'y suspend, comme une étoffe oubliée sur une chaise.</p>
+    </div>
+
+    <div class="note">
+      <div class="note-number">— Fond —</div>
+      <div class="note-icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round">
+          <path d="M4 18 Q8 12 12 14 Q16 16 20 10"/>
+          <path d="M4 14 Q8 8 12 10 Q16 12 20 6"/>
+          <circle cx="12" cy="20" r="1.5"/>
+        </svg>
+      </div>
+      <h3 class="serif">Cuir &amp; ambre</h3>
+      <div class="latin">Cuir de Russie</div>
+      <p>La promesse tenue. Un cuir tanné à l'ambre fumé, adouci d'une vanille de Madagascar et d'un soupçon de fève tonka. La nuit, retenue.</p>
+    </div>
+  </div>
+</section>
+
+<!-- LIFESTYLE -->
+<section class="lifestyle">
+  <div class="lifestyle-image"></div>
+  <div class="lifestyle-content">
+    <div class="lifestyle-text">
+      <div class="eyebrow">Manifeste</div>
+      <h2 class="serif">Le luxe<br/>est un <em>secret</em><br/>que l'on porte.</h2>
+      <p>NOIRE ne s'annonce pas. Elle se devine — sur la nuque d'une inconnue, dans l'air d'un cabinet de curiosités, à l'heure où Paris bascule.</p>
+    </div>
+  </div>
+  <div class="lifestyle-tag">Photographie — Studio Marais, 2026</div>
+</section>
+
+<!-- PURCHASE -->
+<section class="purchase" id="purchase">
+  <div class="purchase-visual">
+    <div class="bottle">
+      <div class="bottle-cap"></div>
+      <div class="bottle-neck"></div>
+      <div class="bottle-body"></div>
+      <div class="bottle-label">
+        <div class="brand">NOIRE</div>
+        <div class="line"></div>
+        <div class="sub">N° 01</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="purchase-info">
+    <div class="eyebrow">Objet n°01</div>
+    <h2 class="serif">NOIRE<br/><em>Eau de Parfum</em></h2>
+    <p class="ref">Référence — N°01 / FR-2026 / Édition Maison</p>
+
+    <div class="price-row">
+      <div class="price serif">285 €</div>
+      <div class="price-meta">— TVA incluse</div>
+    </div>
+
+    <p class="description">Un parfum d'auteur en édition limitée à 1500 flacons numérotés à la main. Présenté dans un écrin de soie noire, scellé à la cire d'or.</p>
+
+    <div class="options">
+      <button class="option">
+        <div class="serif">50<span class="ml">ml</span></div>
+      </button>
+      <button class="option active">
+        <div class="serif">100<span class="ml">ml</span></div>
+      </button>
+      <button class="option">
+        <div class="serif">200<span class="ml">ml</span></div>
+      </button>
+    </div>
+
+    <button class="add-to-bag">
+      <span>Ajouter au sac</span>
+      <span class="arrow">→</span>
+    </button>
+
+    <div class="perks">
+      <div class="perk">
+        <div class="perk-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round">
+            <rect x="3" y="7" width="18" height="13" rx="1"/>
+            <path d="M8 7 V5 a4 4 0 0 1 8 0 V7"/>
+          </svg>
+        </div>
+        Livraison offerte
+      </div>
+      <div class="perk">
+        <div class="perk-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round">
+            <path d="M12 2 L14 8 L20 9 L15 13 L17 20 L12 16 L7 20 L9 13 L4 9 L10 8 Z"/>
+          </svg>
+        </div>
+        Numéroté à la main
+      </div>
+      <div class="perk">
+        <div class="perk-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round">
+            <path d="M3 12 H21"/>
+            <path d="M12 3 V21"/>
+            <circle cx="12" cy="12" r="6"/>
+          </svg>
+        </div>
+        Échantillon offert
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="logo">NOIRE</div>
+      <p class="tag">Maison de parfumerie indépendante. Composé, embouteillé et numéroté en France.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Maison</h4>
+      <a href="#">Notre histoire</a>
+      <a href="#">Le parfumeur</a>
+      <a href="#">Atelier de Grasse</a>
+      <a href="#">Journal</a>
+    </div>
+    <div class="footer-col">
+      <h4>Boutique</h4>
+      <a href="#">N°01 Eau de Parfum</a>
+      <a href="#">Coffrets</a>
+      <a href="#">Échantillons</a>
+      <a href="#">Carte cadeau</a>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <a href="#">Service client</a>
+      <a href="#">Livraison &amp; retours</a>
+      <a href="#">Boutique Paris</a>
+      <a href="#">Newsletter</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© Maison NOIRE — MMXXVI</div>
+    <div>Mentions légales · Confidentialité · CGV</div>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll('.option').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.option').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    });
+  });
+</script>
+
+</body>
+</html>
